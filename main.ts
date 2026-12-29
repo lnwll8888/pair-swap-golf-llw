@@ -1,0 +1,7 @@
+const fs=require("fs")
+const[name]=fs.readdirSync("/input")
+const text=fs.readFileSync("/input/"+name,"utf8")
+const out=text.split("\n")
+  .map(line=>line.replace(/(.)(.)/gsu,"$2$1"))
+  .join("\n")
+fs.writeFileSync("/output/"+name.replace(/in$/,"out"),out)
